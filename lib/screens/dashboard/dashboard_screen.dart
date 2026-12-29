@@ -42,8 +42,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         int.tryParse('${widget.sessionData['default_store_id']}');
 
     if (_selectedStoreId == null && _stores.isNotEmpty) {
-      _selectedStoreId =
-          int.tryParse('${_stores.first['id']}');
+      _selectedStoreId = int.tryParse('${_stores.first['id']}');
     }
 
     _loadDashboard();

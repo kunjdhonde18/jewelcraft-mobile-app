@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/services/session_service.dart';
 import 'core/theme/app_theme.dart';
 import 'screens/auth/login_screen.dart';
-import 'screens/dashboard/dashboard_screen.dart';
+import 'screens/navigation/main_navigation_screen.dart';
 
 class JewelCraftApp extends StatefulWidget {
   const JewelCraftApp({super.key});
@@ -49,7 +49,7 @@ class _JewelCraftAppState extends State<JewelCraftApp> {
           }
 
           if (_sessionService.isAuthenticated) {
-            return DashboardScreen(
+            return MainNavigationScreen(
               sessionData: _sessionService.sessionData!,
               sessionService: _sessionService,
             );
