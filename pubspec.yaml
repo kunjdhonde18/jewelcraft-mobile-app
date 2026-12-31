@@ -36,6 +36,9 @@ dependencies:
   dio: ^5.11.1
   flutter_secure_storage: ^11.2.0
   material_ui: ^1.14.0
+  path_provider: ^2.1.7
+  open_filex: ^5.0.0
+  universal_html: ^2.3.0
 
 dev_dependencies:
   flutter_test:

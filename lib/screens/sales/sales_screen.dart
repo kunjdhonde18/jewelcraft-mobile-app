@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/services/sales_service.dart';
+import 'order_details_screen.dart';
 
 class SalesScreen extends StatefulWidget {
   final Map<String, dynamic> sessionData;
@@ -304,7 +305,24 @@ class _SalesScreenState extends State<SalesScreen> {
 
     final orderDate = (order['order_date'] ?? '').toString();
 
-    return Container(
+    final orderId = int.tryParse('${order['id']}');
+
+  return InkWell(
+    borderRadius: BorderRadius.circular(16),
+    onTap: orderId == null
+        ? null
+        : () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => OrderDetailsScreen(
+                  orderId: orderId,
+                  storeId: _storeId,
+                ),
+              ),
+            );
+          },
+    child: Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -424,7 +442,8 @@ class _SalesScreenState extends State<SalesScreen> {
           ),
         ],
       ),
-    );
+    ),
+  );
   }
 
   @override
